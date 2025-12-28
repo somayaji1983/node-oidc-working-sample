@@ -1,0 +1,12 @@
+# =============================================================================
+# Kubernetes Namespace for OIDC Provider
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: oidc-provider
+  labels:
+    app.kubernetes.io/name: oidc-provider
+    app.kubernetes.io/component: authentication
+    app.kubernetes.io/managed-by: opsera
+
