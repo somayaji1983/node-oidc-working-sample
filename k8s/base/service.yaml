@@ -1,0 +1,44 @@
+# =============================================================================
+# Kubernetes Service for OIDC Provider
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: oidc-provider
+  namespace: oidc-provider
+  labels:
+    app.kubernetes.io/name: oidc-provider
+    app.kubernetes.io/component: server
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "3000"
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: oidc-provider
+---
+# =============================================================================
+# Headless Service for StatefulSet (if needed)
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: oidc-provider-headless
+  namespace: oidc-provider
+  labels:
+    app.kubernetes.io/name: oidc-provider
+spec:
+  type: ClusterIP
+  clusterIP: None
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+  selector:
+    app.kubernetes.io/name: oidc-provider
+

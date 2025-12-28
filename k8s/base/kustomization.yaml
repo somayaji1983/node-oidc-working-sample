@@ -1,0 +1,25 @@
+# =============================================================================
+# Kustomize Base Configuration
+# =============================================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: oidc-provider
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - configmap.yaml
+  - secret.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - networkpolicy.yaml
+
+commonLabels:
+  app.kubernetes.io/name: oidc-provider
+  app.kubernetes.io/managed-by: opsera
+  app.kubernetes.io/part-of: authentication-system
+

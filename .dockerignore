@@ -1,0 +1,56 @@
+# =============================================================================
+# Docker Ignore - Optimize Docker Build Context
+# =============================================================================
+
+# Git
+.git
+.gitignore
+
+# GitHub Actions
+.github
+
+# Node.js
+node_modules
+npm-debug.log
+yarn-error.log
+yarn.lock
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage
+.nyc_output
+*.test.js
+*.spec.js
+__tests__
+
+# Development
+.env.local
+.env.development
+.env.test
+*.local
+
+# Documentation
+README.md
+CHANGELOG.md
+docs
+
+# Build artifacts
+dist
+build
+*.tgz
+
+# Misc
+*.log
+*.tmp
+.cache
+
+

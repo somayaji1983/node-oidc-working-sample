@@ -1,0 +1,18 @@
+# =============================================================================
+# ConfigMap for OIDC Provider Configuration
+# =============================================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oidc-provider-config
+  namespace: oidc-provider
+  labels:
+    app.kubernetes.io/name: oidc-provider
+    app.kubernetes.io/component: configuration
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  LOG_LEVEL: "info"
+  # Add non-sensitive configuration here
+  ISSUER_URL: "https://oidc.example.com"
+
